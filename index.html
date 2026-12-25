@@ -39,15 +39,14 @@ h1{font-size:clamp(60px,9vw,120px);line-height:.95}.lead{font-size:clamp(20px,2.
 </section>
 
 <style>
-.pe{width:min(1240px,100% - 2*max(5vw,16px));margin:clamp(40px,5vw,64px) auto 0}.pe h2{font-size:clamp(32px,4vw,46px)}
-.pe a{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;background:var(--band);color:#fff;text-decoration:none}
-.pe img{height:100%;aspect-ratio:1.6;object-fit:cover}.pe div{grid-column:span 2;padding:22px max(18px,1.6vw) 26px 0;display:flex;flex-direction:column;gap:10px}
-.pe h3{font-size:clamp(25px,2.5vw,34px)}.pe b{margin-top:auto;padding-top:8px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.pe a:hover{background:var(--hi);color:#14183a}.pe a:focus-visible{outline-offset:-6px;outline-color:var(--hi)}
-@media(max-width:760px){.pe a{grid-template-columns:minmax(0,1fr)}.pe div{grid-column:auto;padding-left:max(18px,1.6vw)}}
+.pe{width:min(1240px,100% - 2*max(5vw,16px));margin:clamp(36px,4vw,52px) auto 0}.pe h2{font-size:clamp(24px,2.2vw,28px)}
+.pe a{margin-top:14px;display:flex;align-items:center;gap:22px;width:fit-content;max-width:100%;padding-right:22px;color:var(--ink);text-decoration:none}
+.pe img{flex:none;width:clamp(120px,16vw,190px);aspect-ratio:1.6;object-fit:cover}.pe div{display:flex;flex-direction:column;gap:6px;padding-block:8px}
+.pe h3{font-size:clamp(21px,1.9vw,25px);color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.pe a:hover{background:var(--hi);color:#14183a}.pe a:hover h3{color:#14183a}.pe a:focus-visible{outline-color:var(--blue)}
 </style>
 <section class="pe" aria-label="Programmation (finance quantitative)"><h2>Programmation (finance quantitative)</h2>
-<a href="moteur-backtest/index.html"><img src="moteur-backtest/img/accueil.webp" width="780" height="487" alt="Le portefeuille en bleu et une stratégie trouvée par hasard en rouge, in-sample puis out-of-sample"><div><h3>Optimisation sous contraintes en Python</h3><p>Un moteur de backtest et un protocole de recherche conçus pour éviter l'overfitting.</p><b>Voir le projet</b></div></a>
+<a href="moteur-backtest/index.html"><img src="moteur-backtest/img/carte.webp" width="780" height="487" alt="Le portefeuille en bleu et une stratégie trouvée par hasard en rouge, in-sample puis out-of-sample"><div><h3>Optimisation sous contraintes en Python</h3><p>Un moteur de backtest et un protocole de recherche conçus pour limiter l'overfitting.</p></div></a>
 </section>
 
 <style>

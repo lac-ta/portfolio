@@ -95,7 +95,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <tr><th>Stratégies décorrélées entre elles</th><td>Pour qu'elles ne perdent pas en même temps</td></tr>
 <tr><th>Limiter le max drawdown du portefeuille</th><td>Pour rester loin de la limite de FTMO</td></tr>
 <tr><th>Risque fixe par trade, sans martingale</th><td>Pour qu'aucun trade ne décide du résultat</td></tr>
-<tr><th>Règles simples, peu de filtres</th><td>Pour éviter l'overfitting</td></tr>
+<tr><th>Règles simples, peu de filtres</th><td>Pour limiter l'overfitting</td></tr>
 </tbody></table>
 <p class="af">Une stratégie bonne en standalone, mais qui dégrade le portefeuille, n'est pas retenue.</p>
 <p>J'ai utilisé deux protocoles : le premier pour trouver une stratégie seule, le second pour en trouver une autre, la plus décorrélée possible de la première. Deux stratégies décorrélées ne gagnent et ne perdent pas aux mêmes moments, donc le portefeuille varie moins et son Sharpe augmente. Une fois le portefeuille construit, il suffit de mettre du levier pour gagner plus, avec le même risque qu'une stratégie seule. Chaque stratégie du portefeuille est appelée une <b>sleeve</b>.</p>
