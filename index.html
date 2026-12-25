@@ -12,8 +12,8 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-h1,h2,h3{font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-p{margin:0;max-width:64ch}img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+p{margin:0}img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -23,21 +23,21 @@ p{margin:0;max-width:64ch}img{display:block;width:100%;height:auto}:focus-visibl
 .top{padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
 nav{display:flex;gap:4px 24px;align-items:center;height:72px;justify-content:flex-end}
 nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
-h1{font-size:clamp(60px,9vw,120px);line-height:.95}.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-top:18px;max-width:34em}
-.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--bg)}
+h1{font-size:clamp(60px,9vw,120px);line-height:.95}.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-top:18px}
+.pr{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .pr a{display:flex;flex-direction:column;background:var(--band);color:#fff;text-decoration:none}
-.pr img{aspect-ratio:1/1.02;object-fit:cover}.pr div{padding:22px max(18px,1.6vw) 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pr img{aspect-ratio:1.6;object-fit:cover}.pr div{padding:22px max(18px,1.6vw) 26px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pr h2{font-size:clamp(25px,2.5vw,34px)}.pr b{margin-top:auto;padding-top:8px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .pr a:hover{background:var(--hi);color:#14183a}.pr a:focus-visible{outline-offset:-6px;outline-color:var(--hi)}
-@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}.pr img{aspect-ratio:1.35}nav{justify-content:flex-start;height:60px}}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}nav{justify-content:flex-start;height:60px}}
 </style>
 <header class="top"><div class="in"><nav aria-label="Sections"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
 <h1>Lac TA</h1><p class="lead">Génie mécanique : calcul, simulation, préparation de l'usinage et numérisation 3D.</p></div></header>
 <main>
 <section class="pr" id="projets" aria-label="Projets">
-<a href="poutre/index.html"><img src="poutre/img/p1.jpg" width="1115" height="1300" style="object-position:50% 0" alt="Page de carnet avec le schéma d'une poutre et ses charges"><div><h2>Poutre sous charge non linéaire</h2><p>Calculée à la main puis vérifiée dans Ansys, avec 1 % d'écart au plus.</p><b>Voir le projet</b></div></a>
-<a href="usinage-support/index.html"><img src="usinage-support/img/phase10.webp" width="750" height="631" style="object-position:55% 50%" alt="Support serré dans le mandrin d'un tour, surfaces usinées en vert"><div><h2>Usinage d'un support</h2><p>Du plan à la simulation : gamme, dispersions, outils et programmation dans TopSolid.</p><b>Voir le projet</b></div></a>
-<a href="numerisation-3d/index.html"><img src="numerisation-3d/img/scanner.webp" width="1280" height="1187" style="object-position:78% 50%" alt="Numérisation d'une pièce avec un scanner 3D portable"><div><h2>Scan 3D d'une pièce</h2><p>D'une pièce réelle au fichier STEP ouvert dans CATIA.</p><b>Voir le projet</b></div></a>
+<a href="poutre/index.html"><img src="poutre/img/accueil.webp" width="1275" height="797" alt="Poutre déformée dans Ansys, colorée selon la contrainte"><div><h2>Poutre sous charge non linéaire</h2><p>Calculée à la main puis vérifiée dans Ansys, avec 1 % d'écart au plus.</p><b>Voir le projet</b></div></a>
+<a href="usinage-support/index.html"><img src="usinage-support/img/phase10.webp" width="750" height="631" style="object-position:50% 38%" alt="Support serré dans le mandrin d'un tour, surfaces usinées en vert"><div><h2>Usinage d'un support</h2><p>Du plan à la simulation : gamme, dispersions, outils et programmation dans TopSolid.</p><b>Voir le projet</b></div></a>
+<a href="numerisation-3d/index.html"><img src="numerisation-3d/img/scanner.webp" width="1280" height="1187" style="object-position:50% 38%" alt="Numérisation d'une pièce avec un scanner 3D portable"><div><h2>Scan 3D d'une pièce</h2><p>D'une pièce réelle au fichier STEP ouvert dans CATIA.</p><b>Voir le projet</b></div></a>
 </section>
 
 <style>
