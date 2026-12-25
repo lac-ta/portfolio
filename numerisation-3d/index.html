@@ -7,7 +7,7 @@
 <meta name="description" content="Numérisation 3D d'une pièce mécanique : pose des repères, scan, fusion, création des surfaces, export STEP et réparation du maillage. Projet de Lac TA.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Semi+Condensed:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--band:#2a3fb8;--hi:#f2ee3c}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--hi:#f2ee3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -29,8 +29,8 @@ button{font:600 16px "Sofia Sans",sans-serif;min-height:44px;cursor:pointer}
 nav{display:flex;gap:4px 24px;align-items:center;height:72px}nav b{flex:none;margin-right:auto;font:800 20px "Sofia Sans Semi Condensed",sans-serif}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
 .head{padding-top:20px}h1{font-size:clamp(38px,5.6vw,64px)}
-.duo{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;color:#fff}.duo figure{background:var(--band)}.duo img{aspect-ratio:1.3;max-height:620px;object-fit:cover;object-position:50% 30%}
-.duo figcaption{padding:12px max(16px,1.6vw);font-weight:600}
+.duo{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.duo figure{background:var(--hi);color:#14183a}.duo img{aspect-ratio:1.3;max-height:620px;object-fit:cover;object-position:50% 30%}
+.duo figcaption{padding:14px max(16px,1.6vw);font-weight:600;text-align:center}
 @media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px;flex-wrap:wrap;height:auto;padding:12px 0}nav b{width:100%}}
 </style>
 <header><div class="top"><div class="in">
@@ -42,8 +42,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <style>
 .g{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule)}.g:last-child{padding-bottom:0}.in>.g:first-child{padding-top:0;border-top:0}
 .g h3+p,.g p+p{margin-top:10px}.ph{display:grid;gap:24px;margin:26px 0 18px;align-items:start}
-.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.wd{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px}
-.ph .z{border:1px solid var(--rule);background:#fff}.g .af{font-weight:600}
+.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.wd{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px;text-align:center}
+.ph .z{background:#fff}.g .af{font-weight:600}
 .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px;align-items:center}.one .ph{margin:0}.g.one .af{margin-top:20px}.nar{max-width:480px}
 @media(max-width:700px){.n2,.wd,.one{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -60,7 +60,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <div class="ph"><figure data-s="fusion.webp" data-w="660" data-h="580" data-t="Les trois scans fusionnés"></figure></div></div>
 </div></section>
 
-<style>.tl{display:flex;justify-content:space-between;align-items:end;gap:24px 56px}.tl figure{flex:0 0 260px}.tl figcaption{font-size:15px;color:var(--soft);padding-top:8px}@media(max-width:700px){.tl{display:block}.tl figure{max-width:260px;margin-top:20px}}#reconstruction{border-top:1px solid var(--rule)}</style>
+<style>.tl{display:flex;justify-content:space-between;align-items:end;gap:24px 56px}.tl figure{flex:0 0 260px}.tl figcaption{text-align:center;font-size:15px;color:var(--soft);padding-top:8px}@media(max-width:700px){.tl{display:block}.tl figure{max-width:260px;margin-top:20px}}#reconstruction{border-top:1px solid var(--rule)}</style>
 <section class="band" id="reconstruction" aria-label="Reconstruction"><div class="in">
 
 <div class="g one"><div><h3>Passer du maillage à la CAO</h3><p>Un maillage se modifie mal dans un logiciel de CAO. Il est donc recouvert de vraies surfaces, ici en vert, puis converti en fichier STEP pour être ouvert dans CATIA.</p><p class="af">Les alésages, les bossages et les parois de la pièce sont bien repris.</p></div>

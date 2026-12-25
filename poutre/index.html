@@ -7,7 +7,7 @@
 <meta name="description" content="Étude d'une poutre de 4 m sous charge non linéaire : calcul à la main des efforts internes, de la contrainte et de la flèche, puis vérification dans Ansys. Projet de Lac TA.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Semi+Condensed:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--band:#2a3fb8;--hi:#f2ee3c}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--hi:#f2ee3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -29,8 +29,8 @@ button{font:600 16px "Sofia Sans",sans-serif;min-height:44px;cursor:pointer}
 nav{display:flex;gap:4px 24px;align-items:center;height:72px}nav b{flex:none;margin-right:auto;font:800 20px "Sofia Sans Semi Condensed",sans-serif}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
 .head{padding-top:20px}h1{font-size:clamp(38px,5.6vw,64px)}
-.duo{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;color:#fff}.duo figure{background:var(--band)}.duo img{aspect-ratio:2.03;object-fit:cover}
-.duo figcaption{padding:12px max(16px,1.6vw);font-weight:600}
+.duo{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.duo figure{background:var(--hi);color:#14183a}.duo img{aspect-ratio:2.03;object-fit:cover}
+.duo figcaption{padding:14px max(16px,1.6vw);font-weight:600;text-align:center}
 @media(max-width:700px){.head,.duo{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px;flex-wrap:wrap;height:auto;padding:12px 0}nav b{width:100%}}
 </style>
 <header><div class="top"><div class="in">
@@ -44,7 +44,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 .g{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule)}.g:first-of-type{margin-top:36px}.g:last-child{padding-bottom:0}#calcul .g:first-child{margin-top:0;padding-top:0;border-top:0}
 .g h3+p{margin-top:10px}.ph{display:grid;gap:24px;margin:26px 0 18px;align-items:start}
 .n2{grid-template-columns:repeat(2,minmax(0,1fr))}.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px}.af{border-left:0;font-weight:600}
+.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px;text-align:center}.af{border-left:0;font-weight:600}
 .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px;align-items:center}.one .ph{margin:0}.one .af{margin-top:20px}
 @media(max-width:700px){.n2,.n3,.one{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -97,7 +97,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 </div></section>
 
 <style>
-#comparaison{background:var(--band);color:#fff}#comparaison .g{border-color:#6e7fdd}#comparaison .ph figcaption{color:#dfe5ff}
+#comparaison{border-top:1px solid var(--rule)}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.pair .w{grid-column:1/-1}.pair>div{display:grid;gap:16px}#comparaison mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--hi);color:#14183a;padding:1px 6px}
 #comparaison .af{font-weight:400;font-size:19px}
 @media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
