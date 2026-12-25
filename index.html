@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poutre sous charge non linéaire</title>
+<meta name="claude:search" content="Site de portfolio en français sur un projet de résistance des matériaux : une poutre de 4 m calculée à la main puis simulée dans Ansys. Les 18 pages du carnet et les captures Ansys sont montrées en photo, avec un court commentaire avant et après, puis comparées côte à côte. Un clic agrandit chaque image. Fond blanc ligné, bleu stylo et jaune surligneur.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Semi+Condensed:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--band:#2a3fb8;--hi:#f2ee3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,52px);max-width:20em}h3{font-size:clamp(25px,3vw,32px);line-height:1.1}
+p{margin:0;max-width:64ch}img{width:100%;height:auto;display:block}figure{margin:0}
+.scroll{overflow-x:auto}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button{font:600 16px "Sofia Sans",sans-serif;min-height:44px;cursor:pointer}
+.z{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:repeating-linear-gradient(var(--bg) 0 35px,var(--rule) 35px 36px);padding:0 max(5vw,16px) 36px}
+nav{display:flex;gap:4px 24px;align-items:center;height:72px}nav b{flex:none;margin-right:auto;font:800 20px "Sofia Sans Semi Condensed",sans-serif}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.head{padding-top:20px}h1{font-size:clamp(38px,5.6vw,64px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--band);color:#fff}.duo img{aspect-ratio:2.03;object-fit:cover}
+.duo figcaption{padding:12px max(16px,1.6vw);font-weight:600}
+@media(max-width:700px){.head,.duo{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px;flex-wrap:wrap;height:auto;padding:12px 0}nav b{width:100%}}
+</style>
+<header><div class="top"><div class="in">
+<nav class="scroll" aria-label="Sections"><b>Poutre sous charge non linéaire</b><a href="#calcul">Calcul</a><a href="#modele">Modèle</a><a href="#comparaison">Comparaison</a></nav>
+<div class="head"><h1>Une poutre sous charge non linéaire, calculée à la main puis vérifiée dans Ansys</h1><p style="margin-top:16px;font-weight:600">Projet de Lac TA</p>
+</div></div></div>
+<div class="duo"><figure><img src="img/croquis.jpg" width="1200" height="588" alt="Croquis de la poutre à la main, avec la force de 8 N, la charge répartie et les appuis"><figcaption>À la main</figcaption></figure>
+<figure><img src="img/contrainte.webp" width="1818" height="898" alt="La même poutre dans Ansys, colorée selon la contrainte, déformée amplifiée"><figcaption>Dans Ansys, déformée amplifiée</figcaption></figure></div></header>
+
+<style>
+.g{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule)}.g:first-of-type{margin-top:36px}.g:last-child{padding-bottom:0}#calcul .g:first-child{margin-top:0;padding-top:0;border-top:0}
+.g h3+p{margin-top:10px}.ph{display:grid;gap:24px;margin:26px 0 18px;align-items:start}
+.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px}.af{border-left:0;font-weight:600}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px;align-items:center}.one .ph{margin:0}.one .af{margin-top:20px}
+@media(max-width:700px){.n2,.n3,.one{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="calcul" aria-label="Calcul à la main"><div class="in">
+
+
+
+<div class="g one"><div><h3>Problématique</h3><p>Une poutre de 4 m sur un pivot et un appui simple, chargée par son poids, une force ponctuelle et une charge répartie parabolique. Le plan de travail est au bas de la page.</p><p class="af">L'énoncé ne donne ni section ni matériau. Ils ont été choisis plus tard, pour la contrainte, la flèche et la simulation.</p></div>
+<div class="ph"><figure data-i="1"></figure></div></div>
+
+<div class="g"><h3>Remplacer la charge répartie par une force</h3><p>Une première intégrale donne la valeur de la force, une seconde donne son point d'application.</p>
+<div class="ph n2"><figure data-i="2"></figure><figure data-i="3"></figure></div>
+<p class="af">La charge change de sens deux fois, mais son bilan pousse vers le haut, au milieu de la poutre.</p></div>
+
+<div class="g"><h3>Trouver les réactions d'appui</h3><p>Trois inconnues, trois équations d'équilibre sur la poutre entière.</p>
+<div class="ph n2"><figure data-i="4"></figure><figure data-i="5"></figure></div>
+<p class="af">Une fois les réactions vérifiées, la poutre est coupée deux fois : avant et après la force ponctuelle.</p></div>
+
+<div class="g"><h3>Écrire les efforts internes</h3><p>Les forces sont recalculées sur la seule partie à gauche de la coupure, de longueur x. L'équilibre donne ensuite les équations de chaque zone.</p>
+<div class="ph n3"><figure data-i="6"></figure><figure data-i="7"></figure><figure data-i="8"></figure></div>
+<p class="af">Le bilan des trois efforts internes est encadré en rouge au bas de la page 8.</p></div>
+
+<div class="g"><h3>Tracer l'effort tranchant</h3><p>Les dérivées donnent le sens de variation, les racines donnent les passages par zéro.</p>
+<div class="ph n3"><figure data-i="9"></figure><figure data-i="10"></figure><figure data-i="11"></figure></div>
+<p class="af">Le saut à 1 m est égal à la force ponctuelle : 8 N.</p></div>
+
+<div class="g"><h3>Tracer le moment fléchissant</h3><p>La pente du moment est l'opposé de l'effort tranchant. Les zéros déjà trouvés donnent donc directement ses extrema.</p>
+<div class="ph n2"><figure data-i="12"></figure><figure data-i="13"></figure><figure data-i="14"></figure><figure data-i="15"></figure></div>
+<p class="af">Le moment est maximal à 1 m, au droit de la force, et devient légèrement négatif entre 2 m et 2,41 m.</p></div>
+
+<div class="g one"><div><h3>En déduire la contrainte</h3><p>Elle est la plus forte là où le moment l'est, sur les faces haute et basse de la section.</p><p class="af">Un acier de construction courant supporte environ 250 MPa avant de se déformer définitivement : la marge est très large.</p></div>
+<div class="ph"><figure data-i="16"></figure></div></div>
+
+<div class="g"><h3>Calculer la flèche</h3><p>Le moment est intégré deux fois, et les deux appuis fixent les constantes.</p>
+<div class="ph n2"><figure data-i="17"></figure><figure data-i="18"></figure></div>
+<p class="af">Avec une équation de degré 5, on utilise un script Python pour trouver la position du point le plus bas.</p>
+<div class="one" style="margin-top:36px"><div><p>Le script part de x = 1 m, où la poutre descend encore, et corrige la position jusqu'à ce que la pente soit nulle. C'est la méthode de Newton.</p><p class="af">Il converge en quelques tours vers x = 1,308 m, pour une flèche de 1,634 mm vers le bas.</p></div>
+<div class="ph"><figure data-s="python.webp" data-w="917" data-h="839" data-t="Script Python qui cherche la position de la flèche maximale"></figure></div></div></div>
+</div></section>
+
+<style>#modele{border-top:1px solid var(--rule)}#modele h2+.g{margin-top:36px}.sm{max-width:560px}</style>
+<section class="band" id="modele"><div class="in">
+<h2>La même poutre dans Ansys</h2>
+<div class="g"><h3>Les appuis et les charges</h3><p>Une poutre filaire suffit, sans mailler un volume. En O, tout est bloqué sauf la rotation dans le plan. En B, seul le déplacement vertical l'est.</p>
+<div class="ph"><figure data-s="modele.webp" data-w="1821" data-h="763" data-t="Modèle Ansys : appuis, force ponctuelle et accélération"></figure></div>
+<p class="af">L'accélération pointe vers le haut, mais elle représente bien le poids : Ansys applique la force d'inertie dans le sens opposé.</p></div>
+<div class="g one"><div><h3>La section et le matériau</h3><p>Un carré de 20 mm de côté, dessiné dans DesignModeler, avec la rigidité de l'acier (E = 200 GPa).</p><p style="margin-top:12px">La poutre est très élancée : sa longueur vaut 200 fois sa hauteur, contre 15 à 25 fois environ pour une poutre de bâtiment. Elle résiste ici parce que les charges sont très faibles. Cet élancement rend aussi négligeable la déformation due à l'effort tranchant, que le calcul de la flèche à la main ne prend pas en compte.</p><p class="af">L'énoncé impose une masse de 4 kg sans donner la section. La masse volumique a donc été ajustée à 2500 kg/m³ pour la respecter, contre environ 7850 kg/m³ pour un acier réel. Les efforts internes ne dépendent ni de la section ni du matériau.</p></div><div class="ph"><figure data-s="section.webp" data-w="1360" data-h="412" data-t="Section carrée de 0,02 m dans DesignModeler"></figure></div></div>
+<div class="g one"><div><h3>La charge parabolique</h3><p>Sur une poutre filaire, Ansys n'accepte pas directement une charge perpendiculaire qui varie avec x. Elle passe donc par un script APDL.</p><p class="af">Le script parcourt les nœuds et pose sur chacun la part de charge qui lui revient. C'est pour cela qu'elle n'apparaît pas sur l'image du modèle.</p></div>
+<div class="ph sm"><figure data-s="script.webp" data-w="511" data-h="352" data-t="Script APDL qui applique la charge répartie"></figure></div></div>
+</div></section>
+
+<style>
+#comparaison{background:var(--band);color:#fff}#comparaison .g{border-color:#6e7fdd}#comparaison .ph figcaption{color:#dfe5ff}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.pair .w{grid-column:1/-1}.pair>div{display:grid;gap:16px}#comparaison mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--hi);color:#14183a;padding:1px 6px}
+#comparaison .af{font-weight:400;font-size:19px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="comparaison"><div class="in">
+<h2>Résultats écrits face à Ansys</h2>
+<div class="g"><h3>Les réactions d'appui</h3>
+<div class="ph pair" style="align-items:start"><figure class="w" data-s="main-reactions.jpg" data-w="1200" data-h="230" data-t="À la main : réactions en O et en B"></figure><figure data-s="reaction-o.webp" data-w="1822" data-h="1036" data-t="Ansys : réaction en O"></figure><figure data-s="reaction-b.webp" data-w="1825" data-h="1072" data-t="Ansys : réaction en B"></figure></div>
+<p class="af">Les valeurs sont identiques : 18 N en O et 14 N en B. <mark>Écart nul</mark></p></div>
+<div class="g"><h3>Les diagrammes</h3>
+<div class="ph pair"><div><figure data-s="main-t.jpg" data-w="1200" data-h="345" data-t="À la main : effort tranchant"></figure><figure data-s="main-m.jpg" data-w="1200" data-h="426" data-t="À la main : moment fléchissant, en N·m"></figure></div><div><figure data-s="diagrammes.webp" data-w="1774" data-h="885" data-t="Ansys : effort tranchant, moment, déplacement vertical"></figure></div></div>
+<p class="af">Mêmes formes, mêmes zéros, même saut à 1 m. Ansys trouve 5,9998 N·m pour un moment de 6 N·m. <mark>1 % d'écart au plus</mark> sur l'effort tranchant, aux appuis : la charge de la dernière demi-maille (28 N/m × 5 mm = 0,14 N) est posée sur le nœud d'appui et passe directement dans la réaction.</p></div>
+<div class="g"><h3>La contrainte maximale</h3>
+<div class="ph pair"><div><figure data-s="main-contrainte.jpg" data-w="1200" data-h="606" data-t="À la main : contrainte de flexion"></figure></div><div><figure data-s="contrainte.webp" data-w="1818" data-h="898" data-t="Ansys : contrainte combinée, en pascals"></figure></div></div>
+<p class="af">4,5 MPa à la main, 4,4998 MPa dans Ansys. <mark>Moins de 0,01 % d'écart</mark></p></div>
+<div class="g"><h3>La flèche maximale</h3>
+<div class="ph pair"><div><figure data-s="main-fleche.jpg" data-w="1200" data-h="521" data-t="À la main : position et valeur de la flèche"></figure></div><div><figure data-s="fleche-ansys.webp" data-w="1774" data-h="277" data-t="Ansys : déplacement vertical le long de la poutre"></figure></div></div>
+<p class="af">1,634 mm à 1,308 m à la main, 1,6336 mm à 1,31 m dans Ansys. <mark>0,02 % d'écart sur la valeur</mark></p></div>
+</div></section>
+
+<style>
+footer{background:var(--hi);color:#14183a}footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center}footer b{font:800 24px "Sofia Sans Semi Condensed",sans-serif}footer a{color:#14183a;font-weight:700}footer.band{padding-block:36px}
+dialog{border:0;padding:0;margin:0;background:#14183a;color:#fff;width:100%;max-width:100%;height:100%;max-height:100%}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.db{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}.db p{flex:1 1 200px;font-size:16px}.db button{color:#fff;background:none;border:2px solid #8fa0f5;padding:0 14px}.db button:hover{background:#fff;color:#14183a}
+#big{overflow:auto}#big img{margin:auto;width:min(1100px,100%)}
+</style>
+<footer class="band"><div class="in"><p><b>Poutre sous charge non linéaire</b><br>Résistance des matériaux, Ansys Mechanical 2026 R1 Student.</p><p><b>Lac TA</b><br><a href="mailto:takhietlac@gmail.com">takhietlac@gmail.com</a></p><a href="#calcul">Revenir au début du calcul</a></div></footer>
+<dialog id="dl" aria-label="Photo agrandie"><div class="db"><p id="dt" aria-live="polite"></p><button id="dp">Précédente</button><button id="dn">Suivante</button><button id="dc">Fermer</button></div><div id="big" tabindex="0"><img id="di" alt=""></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[['Énoncé et plan de travail',1115,1300],['Résultante de la charge répartie',1020,1300],['Point d\'application',1058,1300],['Réactions d\'appui',1024,1300],['Mise en place des deux coupures',1038,1300],['Charge répartie recalculée de 0 à x',1004,1300],['Poids de la partie coupée, première zone',1045,1300],['Équations des deux zones',1035,1300],['Diagrammes de N et de T',1061,1300],['Variations de T dans la seconde zone',1031,1300],['Valeurs de T et première racine',1045,1300],['Seconde racine et diagramme de M, en N·m',983,1300],['Variations de M',1041,1300],['Racines de M : première division',986,1300],['Racines de M : seconde division',1042,1300],['Contrainte de flexion maximale',1300,1296],['Équation de la déformée et constantes',1031,1300],['Position et valeur de la flèche',1300,1247]];
+const L=[];
+document.querySelectorAll('figure[data-i],figure[data-s]').forEach(f=>{const d=f.dataset,p=d.i&&P[d.i-1],o=p?{s:`img/p${d.i}.jpg`,t:`Page ${d.i} : ${p[0]}`,w:p[1],h:p[2]}:{s:'img/'+d.s,t:d.t,w:d.w,h:d.h},n=L.push(o)-1;
+f.innerHTML=`<button class="z" aria-label="Agrandir : ${o.t}"><img ${n>2?'loading="lazy" ':''}src="${o.s}" width="${o.w}" height="${o.h}" alt="${o.t}"></button><figcaption>${o.t}</figcaption>`;
+f.firstChild.addEventListener('click',()=>show(n))});
+let n=0;const show=i=>{n=(i+L.length)%L.length;const o=L[n];$('di').src=o.s;$('di').alt=o.t;$('dt').textContent=o.t;if(!$('dl').open)$('dl').showModal();$('big').scrollTop=0};
+$('dp').addEventListener('click',()=>show(n-1));$('dn').addEventListener('click',()=>show(n+1));$('dc').addEventListener('click',()=>$('dl').close());
+$('dl').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+}
+</script>
+</body>
+</html>
