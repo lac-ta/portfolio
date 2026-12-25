@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usinage d'un support</title>
+<meta name="description" content="Préparation de l'usinage d'un support moulé : gamme, étude des dispersions, brut, contrat de phase et simulation dans TopSolid. Projet de Lac TA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Semi+Condensed:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#14183a,#eceefa);--soft:light-dark(#4b5173,#b3b8d6);--blue:light-dark(#2a3fb8,#a3b2ff);--red:light-dark(#cf1f2e,#ff7f86);--rule:light-dark(#dbe1f4,#2b3050);--band:#2a3fb8;--hi:#f2ee3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Sofia Sans Semi Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,52px);max-width:20em}h3{font-size:clamp(25px,3vw,32px);line-height:1.1}
+p{margin:0;max-width:64ch}img{width:100%;height:auto;display:block}figure{margin:0}
+.scroll{overflow-x:auto}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button{font:600 16px "Sofia Sans",sans-serif;min-height:44px;cursor:pointer}
+.z{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:0 max(5vw,16px) 36px}
+nav{display:flex;gap:4px 24px;align-items:center;height:72px}nav b{flex:none;margin-right:auto;font:800 20px "Sofia Sans Semi Condensed",sans-serif}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight:600}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.head{padding-top:20px}h1{font-size:clamp(38px,5.6vw,64px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--band);color:#fff}.duo img{aspect-ratio:1.6;object-fit:cover;object-position:50% 37%}.duo .pl{object-fit:contain;background:#fff;padding:3%;object-position:center}
+.duo figcaption{padding:12px max(16px,1.6vw);font-weight:600}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px;flex-wrap:wrap;height:auto;padding:12px 0}nav b{width:100%}}
+</style>
+<header><div class="top"><div class="in">
+<nav class="scroll" aria-label="Sections"><b>Usinage d'un support</b><a href="../index.html">Accueil</a><a href="#preparation">Préparation</a><a href="#simulation">Simulation</a></nav>
+<div class="head"><h1>Un support moulé, du plan à la simulation d'usinage</h1></div></div></div>
+<div class="duo"><figure><img class="pl" src="img/plan.webp" width="1204" height="704" alt="Plan coté du support, en coupe et de face"><figcaption>Le plan</figcaption></figure>
+<figure><img src="img/phase10.webp" width="750" height="631" alt="Le support serré dans le mandrin du tour, surfaces usinées en vert"><figcaption>La simulation du tournage, surfaces usinées en vert</figcaption></figure></div></header>
+
+<style>
+.g{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--rule)}.g:last-child{padding-bottom:0}.in>.g:first-child{padding-top:0;border-top:0}
+.g h3+p,.g p+p{margin-top:10px}.ph{display:grid;gap:24px;margin:26px 0 18px;align-items:start}
+.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.wd{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.ph figcaption{font-size:15px;color:var(--soft);padding-top:8px}
+.ph .z{border:1px solid var(--rule);background:#fff}.g .af{font-weight:600}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px;align-items:center}.one .ph{margin:0}.g.one .af{margin-top:20px}.nar{max-width:480px}
+@media(max-width:700px){.n2,.wd,.one{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="preparation" aria-label="Préparation"><div class="in">
+
+<div class="g one"><div><h3>Problématique</h3><p>Comment usiner cette pièce moulée en respectant son plan ? Les zones les plus exigeantes sont l'alésage de 60 mm, la rainure de 16 mm et les trois trous M10, qui doivent être bien placés par rapport à l'alésage.</p><p class="af">Projet mené à trois. Ma part : le choix des outils de la phase 10 et la programmation de la phase 20 dans TopSolid.</p></div>
+<div class="ph"><figure data-s="plan.webp" data-w="1204" data-h="704" data-t="Plan du support"></figure></div></div>
+
+<div class="g"><h3>Choisir l'ordre des opérations</h3><p>La gamme découpe l'usinage en phases. À chaque phase, il faut décider où la pièce s'appuie et quelles surfaces sont usinées, ici en rouge.</p>
+<div class="ph n2"><figure data-s="gamme.webp" data-w="531" data-h="779" data-t="Avant-projet d'étude de fabrication"></figure><figure data-s="nomenclature.webp" data-w="528" data-h="686" data-t="Nomenclature des phases"></figure></div>
+<p class="af">La phase 10 prépare les suivantes : la face et l'alésage qu'elle usine servent ensuite d'appui pour les phases 20 et 30.</p></div>
+
+<div class="g"><h3>Vérifier que la gamme tient les cotes</h3><p>Chaque reprise de pièce et chaque outil ajoutent une petite erreur, appelée dispersion. On les additionne pour savoir si les tolérances du plan sont tenables, avant d'usiner.</p>
+<div class="ph wd"><figure data-s="dispersions.webp" data-w="606" data-h="611" data-t="Graphe des dispersions"></figure><figure data-s="calcul.webp" data-w="1226" data-h="613" data-t="Tableau des dispersions et cotes de fabrication"></figure></div>
+<p class="af">Les cotes de 66, 24 et 15 mm restent toutes dans les tolérances du plan.</p></div>
+
+<div class="g one"><div><h3>Définir le brut</h3><p>Le brut est modélisé dans CATIA avec les cotes du plan comme paramètres.</p><p class="af">Il suffit de changer la surépaisseur, ici 4 mm, pour que le modèle se mette à jour.</p></div>
+<div class="ph"><figure data-s="brut.webp" data-w="1280" data-h="884" data-t="Brut paramétré dans CATIA"></figure></div></div>
+
+<div class="g one"><div><h3>Choisir les outils</h3><p>La face et l'alésage sont usinés avec une barre d'alésage. Sa plaquette positive réduit les efforts de coupe, donc les vibrations à l'intérieur de la pièce.</p><p class="af">De l'ébauche à la finition, la vitesse de coupe augmente et l'avance diminue, pour obtenir un meilleur état de surface.</p></div>
+<div class="ph nar"><figure data-s="contrat.webp" data-w="441" data-h="585" data-t="Contrat de phase 10, tournage, page 1 sur 3"></figure></div></div>
+</div></section>
+
+<style>#simulation{border-top:1px solid var(--rule)}</style>
+<section class="band" id="simulation" aria-label="Simulation"><div class="in">
+<div class="g"><h3>Programmer et simuler</h3><p>La phase 10 est simulée dans TopSolid avec la pièce serrée dans le mandrin. Pour la phase 20, le brut est superposé à la pièce finie, puis le surfaçage et le perçage sont programmés.</p>
+<div class="ph n2"><figure data-s="phase10.webp" data-w="750" data-h="631" data-t="Phase 10 : tournage de la face et de l'alésage"></figure><figure data-s="resultat.webp" data-w="528" data-h="438" data-t="Pièce obtenue à la fin de la simulation"></figure></div>
+<p class="af">La simulation se termine sans défaut signalé.</p><p>Pour la phase 20, nous ne pouvions pas utiliser de porte-pièce, car il nous fallait un montage particulier. Cependant, nous n'avions pas les outils nécessaires.</p></div>
+</div></section>
+
+
+<style>
+footer{background:var(--hi);color:#14183a}footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center}footer b{font:800 24px "Sofia Sans Semi Condensed",sans-serif}footer a{color:#14183a;font-weight:700}footer.band{padding-block:36px}
+dialog{border:0;padding:0;margin:0;background:#14183a;color:#fff;width:100%;max-width:100%;height:100%;max-height:100%}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.db{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}.db p{flex:1 1 200px;font-size:16px}.db button{color:#fff;background:none;border:2px solid #8fa0f5;padding:0 14px}.db button:hover{background:#fff;color:#14183a}
+#big{overflow:auto}#big img{margin:auto;max-width:100%}
+</style>
+<footer class="band"><div class="in"><p><b>Usinage d'un support</b><br>Industrialisation, CATIA, TopSolid.</p><p><b>Lac TA</b><br><a href="mailto:takhietlac@gmail.com">takhietlac@gmail.com</a></p><a href="#preparation">Revenir au début</a></div></footer>
+<dialog id="dl" aria-label="Image agrandie"><div class="db"><p id="dt" aria-live="polite"></p><button id="dp">Précédente</button><button id="dn">Suivante</button><button id="dc">Fermer</button></div><div id="big" tabindex="0"><img id="di" alt=""></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),L=[];
+document.querySelectorAll('figure[data-s]').forEach(f=>{const d=f.dataset,o={s:'img/'+d.s,t:d.t,w:+d.w,h:+d.h},n=L.push(o)-1;
+f.innerHTML=`<button class="z" aria-label="Agrandir : ${o.t}"><img ${n>1?'loading="lazy" ':''}src="${o.s}" width="${o.w}" height="${o.h}" alt="${o.t}"></button><figcaption>${o.t}</figcaption>`;
+f.firstChild.addEventListener('click',()=>show(n))});
+let n=0;const show=i=>{n=(i+L.length)%L.length;const o=L[n];$('di').src=o.s;$('di').alt=o.t;$('di').style.width=Math.min(1240,o.w*1.7)+'px';$('dt').textContent=o.t;if(!$('dl').open)$('dl').showModal();$('big').scrollTop=0};
+$('dp').addEventListener('click',()=>show(n-1));$('dn').addEventListener('click',()=>show(n+1));$('dc').addEventListener('click',()=>$('dl').close());
+$('dl').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+}
+</script>
+</body>
+</html>
