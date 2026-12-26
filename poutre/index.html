@@ -52,12 +52,11 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 
 
 
-<div class="g one"><div><h3>Problématique</h3><p>Une poutre de 4 m sur un pivot et un appui simple, chargée par son poids, une force ponctuelle et une charge répartie parabolique. Le plan de travail est au bas de la page.</p><p class="af">L'énoncé ne donne ni section ni matériau. Ils ont été choisis plus tard, pour la contrainte, la flèche et la simulation.</p></div>
+<div class="g one"><div><h3>Problématique</h3><p>Une poutre de 4 m sur un pivot en O et un appui simple en B, chargée par son poids, une force ponctuelle et une charge répartie parabolique. Le plan de travail est au bas de la page.</p><p class="af">L'énoncé ne donne ni section ni matériau. Ils ont été choisis plus tard, pour la contrainte, la flèche et la simulation.</p></div>
 <div class="ph"><figure data-i="1"></figure></div></div>
 
-<div class="g"><h3>Remplacer la charge répartie par une force</h3><p>Une première intégrale donne la valeur de la force, une seconde donne son point d'application.</p>
-<div class="ph n2"><figure data-i="2"></figure><figure data-i="3"></figure></div>
-<p class="af">La charge change de sens deux fois, mais son bilan pousse vers le haut, au milieu de la poutre.</p></div>
+<div class="g"><h3>Remplacer la charge répartie par une force</h3><p>Une première intégrale donne la valeur de la force, une seconde donne son moment par rapport à O. En divisant ce moment par la force, on obtient son point d'application.</p>
+<div class="ph n2"><figure data-i="2"></figure><figure data-i="3"></figure></div></div>
 
 <div class="g"><h3>Trouver les réactions d'appui</h3><p>Trois inconnues, trois équations d'équilibre sur la poutre entière.</p>
 <div class="ph n2"><figure data-i="4"></figure><figure data-i="5"></figure></div>
@@ -67,11 +66,11 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <div class="ph n3"><figure data-i="6"></figure><figure data-i="7"></figure><figure data-i="8"></figure></div>
 <p class="af">Le bilan des trois efforts internes est encadré en rouge au bas de la page 8.</p></div>
 
-<div class="g"><h3>Tracer l'effort tranchant</h3><p>Les dérivées donnent le sens de variation, les racines donnent les passages par zéro.</p>
+<div class="g"><h3>Tracer l'effort tranchant</h3><p>L'effort tranchant est dérivé deux fois pour obtenir la forme de la courbe : la première dérivée donne son sens de variation, la seconde sa concavité (courbée vers le haut ou vers le bas). Les racines de l'effort tranchant lui-même donnent ses passages par zéro.</p><p style="margin-top:12px">Pour chaque diagramme, un tableau vide est d'abord tracé, puis complété une fois les valeurs trouvées. C'est pour cela qu'il apparaît avant les calculs.</p>
 <div class="ph n3"><figure data-i="9"></figure><figure data-i="10"></figure><figure data-i="11"></figure></div>
 <p class="af">Le saut à 1 m est égal à la force ponctuelle : 8 N.</p></div>
 
-<div class="g"><h3>Tracer le moment fléchissant</h3><p>La pente du moment est l'opposé de l'effort tranchant. Les zéros déjà trouvés donnent donc directement ses extrema.</p>
+<div class="g"><h3>Tracer le moment fléchissant</h3><p>La pente du moment est l'opposé de l'effort tranchant : M′(x) = −T(x). Les zéros déjà trouvés donnent donc directement ses extrema.</p>
 <div class="ph n2"><figure data-i="12"></figure><figure data-i="13"></figure><figure data-i="14"></figure><figure data-i="15"></figure></div>
 <p class="af">Le moment est maximal à 1 m, au droit de la force, et devient légèrement négatif entre 2 m et 2,41 m.</p></div>
 
@@ -80,7 +79,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 
 <div class="g"><h3>Calculer la flèche</h3><p>Le moment est intégré deux fois, et les deux appuis fixent les constantes.</p>
 <div class="ph n2"><figure data-i="17"></figure><figure data-i="18"></figure></div>
-<p class="af">Avec une équation de degré 5, on utilise un script Python pour trouver la position du point le plus bas.</p>
+<p class="af">Avec une équation de degré 5, j'ai utilisé un script Python pour trouver la position du point le plus bas.</p>
 <div class="one" style="margin-top:36px"><div><p>Le script part de x = 1 m, où la poutre descend encore, et corrige la position jusqu'à ce que la pente soit nulle. C'est la méthode de Newton.</p><p class="af">Il converge en quelques tours vers x = 1,308 m, pour une flèche de 1,634 mm vers le bas.</p></div>
 <div class="ph"><figure data-s="python.webp" data-w="917" data-h="839" data-t="Script Python qui cherche la position de la flèche maximale"></figure></div></div></div>
 </div></section>
@@ -91,8 +90,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <div class="g"><h3>Les appuis et les charges</h3><p>Une poutre filaire suffit, sans mailler un volume. En O, tout est bloqué sauf la rotation dans le plan. En B, seul le déplacement vertical l'est.</p>
 <div class="ph"><figure data-s="modele.webp" data-w="1821" data-h="763" data-t="Modèle Ansys : appuis, force ponctuelle et accélération"></figure></div>
 <p class="af">L'accélération pointe vers le haut, mais elle représente bien le poids : Ansys applique la force d'inertie dans le sens opposé.</p></div>
-<div class="g one"><div><h3>La section et le matériau</h3><p>Un carré de 20 mm de côté, dessiné dans DesignModeler, avec la rigidité de l'acier (E = 200 GPa).</p><p style="margin-top:12px">La poutre est très élancée : sa longueur vaut 200 fois sa hauteur, contre 15 à 25 fois environ pour une poutre de bâtiment. Elle résiste ici parce que les charges sont très faibles. Cet élancement rend aussi négligeable la déformation due à l'effort tranchant, que le calcul de la flèche à la main ne prend pas en compte.</p><p class="af">L'énoncé impose une masse de 4 kg sans donner la section. La masse volumique a donc été ajustée à 2500 kg/m³ pour la respecter, contre environ 7850 kg/m³ pour un acier réel. Les efforts internes ne dépendent ni de la section ni du matériau.</p></div><div class="ph"><figure data-s="section.webp" data-w="1360" data-h="412" data-t="Section carrée de 0,02 m dans DesignModeler"></figure></div></div>
-<div class="g one"><div><h3>La charge parabolique</h3><p>Sur une poutre filaire, Ansys n'accepte pas directement une charge perpendiculaire qui varie avec x. Elle passe donc par un script APDL.</p><p class="af">Le script parcourt les nœuds et pose sur chacun la part de charge qui lui revient. C'est pour cela qu'elle n'apparaît pas sur l'image du modèle.</p></div>
+<div class="g one"><div><h3>La section et le matériau</h3><p>Un carré de 20 mm de côté, dessiné dans DesignModeler, avec la rigidité de l'acier (E = 200 GPa).</p><p style="margin-top:12px">La poutre est très élancée : sa longueur vaut 200 fois sa hauteur, contre 15 à 25 fois environ pour une poutre de bâtiment. Elle résiste ici parce que les charges sont très faibles.</p><p style="margin-top:12px">Sous une charge, une poutre descend de deux façons : elle se courbe, et ses tranches glissent un peu les unes contre les autres à cause de l'effort tranchant. Plus elle est longue et fine, plus la courbure domine. Ici, le glissement est négligeable : le calcul de la flèche à la main ne compte donc que la courbure.</p><p class="af">L'énoncé impose une masse de 4 kg sans donner la section. La masse volumique a donc été ajustée à 2500 kg/m³ pour la respecter, contre environ 7850 kg/m³ pour un acier réel. Les efforts internes ne dépendent ni de la section ni du matériau.</p></div><div class="ph"><figure data-s="section.webp" data-w="1360" data-h="412" data-t="Section carrée de 0,02 m dans DesignModeler"></figure><figure style="margin-top:28px" data-s="deformations.gif" data-w="1000" data-h="680" data-t="Une poutre très fine ne fait presque que se courber"></figure></div></div>
+<div class="g one"><div><h3>La charge parabolique</h3><p>Sur une poutre filaire, Ansys n'accepte pas directement une charge perpendiculaire qui varie avec x. Un script APDL la remplace donc par de petites forces, une sur chaque nœud du maillage, soit tous les 10 mm.</p><p class="af">Comme elles sont ajoutées par le script, ces forces n'apparaissent pas sur l'image du modèle.</p></div>
 <div class="ph sm"><figure data-s="script.webp" data-w="511" data-h="352" data-t="Script APDL qui applique la charge répartie"></figure></div></div>
 </div></section>
 
@@ -108,8 +107,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;font-weight
 <div class="ph pair" style="align-items:start"><figure class="w" data-s="main-reactions.jpg" data-w="1200" data-h="230" data-t="À la main : réactions en O et en B"></figure><figure data-s="reaction-o.webp" data-w="1822" data-h="1036" data-t="Ansys : réaction en O"></figure><figure data-s="reaction-b.webp" data-w="1825" data-h="1072" data-t="Ansys : réaction en B"></figure></div>
 <p class="af">Les valeurs sont identiques : 18 N en O et 14 N en B. <mark>Écart nul</mark></p></div>
 <div class="g"><h3>Les diagrammes</h3>
-<div class="ph pair"><div><figure data-s="main-t.jpg" data-w="1200" data-h="345" data-t="À la main : effort tranchant"></figure><figure data-s="main-m.jpg" data-w="1200" data-h="426" data-t="À la main : moment fléchissant, en N·m"></figure></div><div><figure data-s="diagrammes.webp" data-w="1774" data-h="885" data-t="Ansys : effort tranchant, moment, déplacement vertical"></figure></div></div>
-<p class="af">Mêmes formes, mêmes zéros, même saut à 1 m. Ansys trouve 5,9998 N·m pour un moment de 6 N·m. <mark>1 % d'écart au plus</mark> sur l'effort tranchant, aux appuis : la charge de la dernière demi-maille (28 N/m × 5 mm = 0,14 N) est posée sur le nœud d'appui et passe directement dans la réaction.</p></div>
+<div class="ph pair"><div><figure data-s="main-t.jpg" data-w="1200" data-h="345" data-t="À la main : effort tranchant, en N"></figure><figure data-s="main-m.jpg" data-w="1200" data-h="426" data-t="À la main : moment fléchissant, en N·m"></figure></div><div><figure data-s="diagrammes-efforts.webp" data-w="1774" data-h="555" data-t="Ansys : effort tranchant et moment fléchissant"></figure></div></div>
+<p class="af">Mêmes formes, mêmes zéros, même saut à 1 m. Ansys trouve 5,9998 N·m pour un moment de 6 N·m. <mark>1 % d'écart au plus</mark> sur l'effort tranchant, aux appuis : 17,86 N au lieu de 18 N en O. Il vient du découpage de la charge en petites forces : plus elles sont rapprochées, plus l'écart diminue.</p></div>
 <div class="g"><h3>La contrainte maximale</h3>
 <div class="ph pair"><div><figure data-s="main-contrainte.jpg" data-w="1200" data-h="606" data-t="À la main : contrainte de flexion"></figure></div><div><figure data-s="contrainte.webp" data-w="1818" data-h="898" data-t="Ansys : contrainte combinée, en pascals"></figure></div></div>
 <p class="af">4,5 MPa à la main, 4,4998 MPa dans Ansys. <mark>Moins de 0,01 % d'écart</mark></p></div>
